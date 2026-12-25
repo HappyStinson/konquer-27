@@ -1,0 +1,16 @@
+{
+  "name": "Fire Goat",
+  "tagline": {
+    "en": "Year of the Fire Goat 丁未 · 6 February 2027 – 25 January 2028",
+    "sv": "Eldgetens år 丁未 · 6 februari 2027 – 25 januari 2028"
+  },
+  "hero": {
+    "background": "#2a100b",
+    "glow": "#8f2a14",
+    "text": "#f8ecd9",
+    "muted": "#d9b99a",
+    "accent": "#f0a03c"
+  },
+  "tint": "#b5562b",
+  "display_font": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+}

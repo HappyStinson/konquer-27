@@ -1,0 +1,323 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0; }
+@@THEME@@
+.kq { --q-text: color-mix(in oklab, var(--q) 40%, var(--color-fg)); --q-line: color-mix(in oklab, var(--q) 35%, var(--color-border-line)); font-family: var(--font-anthropic-sans); color: var(--color-fg); min-height: 100vh;
+  background-color: color-mix(in oklab, color-mix(in oklab, var(--color-bg) 93%, var(--kq-tint)) 94%, var(--q)); }
+.kq-in { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.kq-main { display: grid; gap: var(--cds-gap-xl); padding-top: 32px; padding-bottom: 48px; }
+.kq h1 { font-family: var(--kq-display); font-weight: 400; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1; letter-spacing: -0.01em; margin: 0; }
+.kq h2 { font-family: var(--kq-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.kq h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.kq p { margin: 0; }
+.kq-muted { color: var(--color-fg-muted); }
+.kq-small { font-size: var(--cds-font-size-caption); }
+.kq-hero { background-color: var(--kq-hero-background); background-image: radial-gradient(ellipse 60% 130% at 88% 100%, var(--kq-hero-glow), transparent 70%); color: var(--kq-hero-text); border-bottom: 6px solid var(--q); }
+.kq-hero .kq-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 28px; padding-top: 32px; padding-bottom: 24px; }
+.kq-top { display: grid; gap: 12px; min-width: 0; }
+.kq-tagline { color: var(--kq-hero-muted); }
+.kq-tagline:empty { display: none; }
+.kq-emblem { width: clamp(84px, 17vw, 168px); height: auto; color: var(--kq-hero-accent); }
+.kq-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.kq-tab { font: inherit; color: var(--kq-hero-text); text-align: left; cursor: pointer; background-color: transparent; border: 1px solid color-mix(in oklab, var(--q) 70%, var(--kq-hero-text)); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; align-content: start; gap: 2px; min-width: 0; }
+.kq-tab b { font-family: var(--kq-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+.kq-tab:hover { background-color: color-mix(in oklab, var(--q) 22%, transparent); }
+.kq-tab[aria-pressed="true"] { background-color: var(--q); color: var(--q-ink); }
+.kq-tab:focus-visible { outline: 2px solid var(--kq-hero-text); outline-offset: 2px; }
+.kq-star:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.kq-sec { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+.kq-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm) var(--cds-gap-lg); }
+.kq-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.kq-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; flex: none; }
+@@COLORS@@
+.kq-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--cds-gap-lg); }
+.kq-month { border-top: 4px solid var(--q); padding-top: var(--cds-pad-sm); min-width: 0; min-height: 120px; }
+.kq-month h3 { text-transform: capitalize; font-family: var(--kq-display); font-weight: 400; font-size: 1.2rem; color: var(--q-text); }
+.kq-list { list-style: none; margin: 0; padding: 0; }
+.kq-ev { display: grid; grid-template-columns: 6.4em 8px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--q-line); }
+.kq-ev .kq-dot { margin: 0; }
+.kq-when { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.kq a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.kq a:hover { text-decoration: underline; }
+.kq-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-xl); align-items: start; }
+.kq-goal { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--q-line); }
+.kq-goal input { width: 16px; height: 16px; margin: 0; accent-color: var(--q); }
+.kq-goal.is-done .kq-name { text-decoration: line-through; color: var(--color-fg-muted); }
+.kq-goal small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.kq-star { font: inherit; font-size: 1.1rem; line-height: 1; background-color: transparent; border: 0; cursor: pointer; padding: 4px; color: var(--color-fg-muted); }
+.kq-star[aria-pressed="true"] { color: var(--q-text); }
+.kq-fold { border-bottom: 1px solid var(--q-line); padding: 8px 0; }
+.kq-fold summary { cursor: pointer; }
+.kq-fold ul { margin: 6px 0 4px; padding-left: 20px; }
+.kq-fold li { padding: 3px 0; }
+.kq-empty { color: var(--color-fg-muted); padding: 6px 0; }
+.kq-bad { color: var(--color-bad); }
+@media (max-width: 520px) { .kq-tab { padding: var(--cds-pad-sm); } .kq-tab .kq-range { display: none; } }
+</style>
+
+<div class="kq kq-q1" lang="@@LANG@@">
+  <header class="kq-hero"><div class="kq-in">
+    <div class="kq-top">
+      <h1>@@TITLE@@</h1>
+      <p class="kq-tagline kq-small">@@TAGLINE@@</p>
+      <p><b data-draw="quarter-name">—</b> <span data-draw="quarter-position">—</span>: <b data-draw="event-count" data-source="event_count" data-field="events" data-row="0">—</b> <span data-draw="event-unit">—</span>, <b data-draw="task-count" data-source="task_count" data-field="in_quarter" data-row="0">—</b> <span data-draw="task-unit">—</span> @@t:summary_and@@ <b data-draw="goal-count" data-source="goal_count" data-field="in_quarter" data-row="0">—</b> @@t:summary_goals@@.</p>
+    </div>
+    @@EMBLEM@@
+    <div class="kq-tabs" id="quarters" role="group" aria-label="@@t:choose_quarter@@">
+      @@TABS@@
+    </div>
+  </div></header>
+
+  <main class="kq-in kq-main">
+  <section class="kq-sec" id="calendar">
+    <div class="kq-head">
+      <h2>@@t:events@@</h2>
+      <div class="kq-legend kq-small kq-muted">
+        @@LEGEND@@
+      </div>
+    </div>
+    <div class="kq-months" data-source="events dated_tasks">
+      <div class="kq-month"><h3 data-draw="month-name-0">—</h3><ul class="kq-list" data-draw="month-0"></ul></div>
+      <div class="kq-month"><h3 data-draw="month-name-1">—</h3><ul class="kq-list" data-draw="month-1"></ul></div>
+      <div class="kq-month"><h3 data-draw="month-name-2">—</h3><ul class="kq-list" data-draw="month-2"></ul></div>
+    </div>
+    <p class="kq-small kq-muted">@@t:routines_hidden@@ <span data-draw="routines" data-source="routines">—</span></p>
+  </section>
+
+  <div class="kq-cols">
+    <section class="kq-sec" id="goals">
+      <div class="kq-head"><h2>@@t:quarter_goals@@</h2><span class="kq-small kq-muted"><span data-draw="starred-count" data-source="goal_count" data-field="starred" data-row="0">—</span> @@t:starred@@</span></div>
+      <p id="kq-unsaved" class="kq-bad" hidden>@@t:not_saved@@</p>
+      <ul class="kq-list" data-draw="goals-quarter" data-source="goal_list"></ul>
+      <h3>@@t:unplaced@@ (<span data-draw="unplaced-count" data-source="goal_count" data-field="unplaced" data-row="0">—</span>)</h3>
+      <ul class="kq-list" data-draw="goals-unplaced" data-source="goal_list"></ul>
+    </section>
+
+    <section class="kq-sec" id="tasks">
+      <h2>@@TASKS_HEADING@@</h2>
+      <div>
+        <h3>@@t:dates_before@@</h3>
+        <ul class="kq-list" data-draw="before" data-source="dated_tasks"></ul>
+      </div>
+      <div>
+        <h3>@@t:open_by_section@@</h3>
+        <div data-draw="sections" data-source="@@SECTIONS@@"></div>
+      </div>
+    </section>
+  </div>
+  </main>
+</div>
+
+<script>
+const YEAR = @@YEAR@@, CALENDARS = @@CALENDARS@@, PROJECTS = @@PROJECTS@@, STRIP = @@STRIP@@;
+const LOCALE = @@LOCALE@@, T = @@STRINGS@@, CALC = @@CALC@@;
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
+const QUARTERS = Object.fromEntries([1, 2, 3, 4].map((q) => [q, [q, q + 1].map((k) => (k > 4 ? `${YEAR + 1}-01` : `${YEAR}-${String(k * 3 - 2).padStart(2, '0')}`) + '-01T00:00:00')]));
+const pickQuarter = (n) => dash.setParams({start: QUARTERS[n][0], end: QUARTERS[n][1]});
+const currentQuarter = () => Math.floor((Number(String(dash.params().start || QUARTERS[1][0]).slice(5, 7)) - 1) / 3) + 1;
+const now = new Date();
+if (now.getFullYear() === YEAR) pickQuarter(Math.floor(now.getMonth() / 3) + 1);
+
+// ---- Sources ----
+const calendarLoader = async ({answer, items, call, args}) => {
+  const find = (a, more) => [a, ...(more || [])].flat().find((x) => x && typeof x === 'object' && (x.events || x.accessRole || x.summary));
+  const dayBefore = (d) => new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+  let page = find(answer, items);
+  if (!page) throw new Error('The calendar gave no readable answer.');
+  const rows = [];
+  let n = 1;
+  for (;;) {
+    for (const e of page.events || []) {
+      if (e.status === 'cancelled' || !e.start) continue;
+      const from = e.start.date || e.start.dateTime, to = (e.end && (e.end.date || e.end.dateTime)) || from;
+      const date = from.slice(0, 10);
+      let end = to.slice(0, 10);
+      // All-day events and events ending at midnight end on the day before.
+      if (end > date && (e.end.date || to.slice(11, 16) === '00:00')) end = dayBefore(end);
+      rows.push({id: e.id, date, end, time: e.start.date ? null : from.slice(11, 16), title: e.summary || '', recurring: !!e.recurringEventId, url: e.htmlLink || null});
+    }
+    if (!page.nextPageToken || n >= 10) break;
+    n += 1;
+    page = find(await call('list_events', {...args, pageToken: page.nextPageToken}));
+    if (!page) throw new Error('The calendar did not return every page.');
+  }
+  return {columns: ['id', 'date', 'end', 'time', 'title', 'recurring', 'url'], rows, truncated: !!page.nextPageToken};
+};
+for (const id of CALENDARS) dash.loader(id, {description: 'One row per calendar event, all pages.', fn: calendarLoader});
+
+const todoistLoader = ({answer, items}) => {
+  const src = [answer, ...(items || [])].flat().find((x) => x && typeof x === 'object' && Array.isArray(x.tasks));
+  if (!src) throw new Error('Todoist gave no readable answer.');
+  const sections = new Map((src.sections || []).map((s) => [s.id, s]));
+  const clean = (t) => String(t || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^\*\s+/, '').replace(/\*\*|`/g, '').replace(/\\([.\-*])/g, '$1').trim();
+  return {columns: ['id', 'title', 'section', 'section_order', 'parent', 'due', 'deadline', 'recurring', 'url'], rows: src.tasks.map((t) => ({
+    id: t.id, title: clean(t.content), section: (sections.get(t.sectionId) || {}).name || '', section_order: (sections.get(t.sectionId) || {}).sectionOrder || 0,
+    parent: t.parentId || null, due: t.dueDate ? t.dueDate.slice(0, 10) : null, deadline: t.deadlineDate || null, recurring: !!t.recurring, url: 'https://app.todoist.com/app/task/' + t.id}))};
+};
+for (const id of PROJECTS) dash.loader(id, {description: 'One row per open task, with the name of its section.', fn: todoistLoader});
+
+// ---- Calculations ----
+const calc = (id, inputs, fn) => dash.calc(id, {title: CALC[id][0], description: CALC[id][1], inputs, fn});
+calc('calendar_rows', CALENDARS, (...calendars) => {
+  const p = dash.params(), from = String(p.start).slice(0, 10), to = String(p.end).slice(0, 10);
+  const all = calendars.flatMap((rows, k) => rows.filter((r) => r.date < to && r.end >= from).map((r) => ({...r, source: k})));
+  const n = {};
+  for (const r of all) if (r.recurring) n[r.source + r.title] = (n[r.source + r.title] || 0) + 1;
+  return all.map((r) => ({...r, title: STRIP.reduce((t, s) => t.replace(s, ''), r.title).trim(), shown: r.date < from ? from : r.date, routine: (n[r.source + r.title] || 0) > 3}))
+    .sort((a, b) => (a.shown + (a.time || '')).localeCompare(b.shown + (b.time || '')));
+});
+calc('events', ['calendar_rows'], (calendar_rows) => calendar_rows.filter((r) => !r.routine));
+calc('routines', ['calendar_rows'], (calendar_rows) => {
+  const n = {};
+  for (const r of calendar_rows) if (r.routine) n[r.title] = (n[r.title] || 0) + 1;
+  return Object.entries(n).map(([routine, count]) => ({routine, count}));
+});
+calc('event_count', ['events'], (events) => [{events: events.length}]);
+calc('dated_tasks', PROJECTS, (...projects) => projects.flat().filter((t) => !t.recurring && (t.due || t.deadline))
+  .map((t) => ({id: t.id, title: t.title, date: t.due || t.deadline, is_deadline: !t.due, url: t.url})).sort((a, b) => a.date.localeCompare(b.date)));
+calc('task_count', ['dated_tasks'], (dated_tasks) => {
+  const p = dash.params(), from = String(p.start).slice(0, 10), to = String(p.end).slice(0, 10);
+  return [{in_quarter: dated_tasks.filter((t) => t.date >= from && t.date < to).length}];
+});
+calc('goal_list', ['goals', 'choices'], (goals, choices) => {
+  const saved = new Map(choices.map((r) => [r.id, r]));
+  return goals.map((g) => { const s = saved.get(g.id) || {}; return {...g, quarter: Number(s.quarter) || 0, done: !!s.done, starred: !!s.starred}; });
+});
+calc('goal_count', ['goal_list'], (goal_list) => {
+  const n = (k) => goal_list.filter((g) => g.quarter === k).length;
+  const q = Math.floor((Number(String(dash.params().start).slice(5, 7)) - 1) / 3) + 1;
+  return [{q1: n(1), q2: n(2), q3: n(3), q4: n(4), unplaced: n(0), in_quarter: n(q), starred: goal_list.filter((g) => g.starred).length}];
+});
+
+// ---- Helpers ----
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const link = (text, url) => { if (!/^https?:\/\//.test(url || '')) return make('span', '', text); const a = make('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const dayFormat = new Intl.DateTimeFormat(LOCALE, {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const monthFormat = new Intl.DateTimeFormat(LOCALE, {month: 'long', timeZone: 'UTC'});
+const day = (d) => dayFormat.format(new Date(d + 'T00:00:00Z')).replace(/\.$/, '');
+const range = (a, b) => (a === b ? day(a) : (a.slice(0, 7) === b.slice(0, 7) ? String(Number(a.slice(8, 10))) : day(a)) + '–' + day(b));
+const status = (s, tag = 'li') => make(tag, 'kq-empty', s === 'loading' ? T.loading : s === 'error' ? T.failed : T.waiting);
+const drawNumber = (name, id, field) => dash.draw(name, (el) => { const d = dash.data(id); el.textContent = d.status === 'ok' && d.data[0] ? d.data[0][field] : '—'; });
+
+const drawUnit = (name, id, field, unit) => dash.draw(name, (el) => { const d = dash.data(id); el.textContent = T.units[unit][d.status === 'ok' && d.data[0] && d.data[0][field] === 1 ? 0 : 1]; });
+
+drawUnit('event-unit', 'event_count', 'events', 'events');
+drawUnit('task-unit', 'task_count', 'in_quarter', 'tasks');
+for (const k of [1, 2, 3, 4]) drawUnit('goals-unit-q' + k, 'goal_count', 'q' + k, 'goals');
+drawNumber('event-count', 'event_count', 'events');
+drawNumber('task-count', 'task_count', 'in_quarter');
+drawNumber('goal-count', 'goal_count', 'in_quarter');
+drawNumber('unplaced-count', 'goal_count', 'unplaced');
+drawNumber('starred-count', 'goal_count', 'starred');
+for (const k of [1, 2, 3, 4]) drawNumber('goals-q' + k, 'goal_count', 'q' + k);
+
+dash.draw('quarter-name', (el) => { el.textContent = 'Q' + currentQuarter(); });
+dash.draw('quarter-position', (el) => {
+  const [start, end] = QUARTERS[currentQuarter()].map((s) => new Date(s)), t = new Date();
+  const days = (x, y) => Math.round((x - y) / 864e5), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  el.textContent = today < start ? fill(T.starts_in, {n: days(start, today)}) : today >= end ? T.ended : fill(T.day_of, {n: days(today, start) + 1, total: days(end, start)});
+});
+
+// ---- Quarter tabs ----
+document.querySelectorAll('.kq-tab').forEach((b) => b.addEventListener('click', () => pickQuarter(Number(b.dataset.q))));
+dash.onData(() => {
+  const q = String(currentQuarter());
+  document.querySelectorAll('.kq-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === q)));
+  document.querySelectorAll('.kq').forEach((r) => {
+    for (const k of [1, 2, 3, 4]) r.classList.toggle('kq-q' + k, String(k) === q);
+    for (let i = 0; i <= CALENDARS.length; i++) r.style.setProperty('--kq' + i, dash.colors[i % dash.colors.length]);
+  });
+});
+
+// ---- Months ----
+const eventRow = (when, source, text, url, note) => {
+  const li = make('li', 'kq-ev');
+  const body = make('span'); body.append(link(text, url)); if (note) body.append(make('span', 'kq-small kq-muted', ' ' + note));
+  li.append(make('span', 'kq-when', when), make('i', 'kq-dot kq-c' + source), body);
+  return li;
+};
+const taskRow = (t) => eventRow(day(t.date), CALENDARS.length, t.title, t.url, t.is_deadline ? T.deadline : '');
+for (const i of [0, 1, 2]) {
+  const monthKey = () => YEAR + '-' + String((currentQuarter() - 1) * 3 + i + 1).padStart(2, '0');
+  dash.draw('month-name-' + i, (el) => { el.textContent = monthFormat.format(new Date(monthKey() + '-01T00:00:00Z')); });
+  dash.draw('month-' + i, (el) => {
+    const key = monthKey(), events = dash.data('events'), tasks = dash.data('dated_tasks');
+    const list = [];
+    if (events.status === 'ok') for (const e of events.data) if (e.shown.startsWith(key)) list.push([e.shown + (e.time || ''), eventRow(range(e.date, e.end), e.source, e.title || T.untitled, e.url, e.time)]);
+    if (tasks.status === 'ok') for (const t of tasks.data) if (t.date.startsWith(key)) list.push([t.date, taskRow(t)]);
+    list.sort((a, b) => a[0].localeCompare(b[0]));
+    const out = list.map((x) => x[1]);
+    const pending = [events.status, tasks.status].find((s) => s !== 'ok');
+    if (pending) out.push(status(pending));
+    el.replaceChildren(...(out.length ? out : [make('li', 'kq-empty', T.no_events)]));
+  });
+}
+dash.draw('routines', (el) => {
+  const r = dash.data('routines');
+  el.textContent = r.status === 'ok' ? r.data.map((x) => x.routine).join(', ') || T.no_routines : '—';
+});
+dash.draw('before', (el) => {
+  const tasks = dash.data('dated_tasks');
+  if (tasks.status !== 'ok') return el.replaceChildren(status(tasks.status));
+  const from = QUARTERS[currentQuarter()][0].slice(0, 10), rows = tasks.data.filter((t) => t.date < from);
+  el.replaceChildren(...(rows.length ? rows.map(taskRow) : [make('li', 'kq-empty', T.none)]));
+});
+
+// ---- Goals ----
+async function save(goal, change) {
+  let ok = true;
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const row = {quarter: goal.quarter, done: goal.done, starred: goal.starred, ...change};
+    await db.doc(`data/users/${await user.id()}/konquer/goals/${goal.id}`).set(row);
+  } catch { ok = false; }
+  document.querySelectorAll('#kq-unsaved').forEach((p) => { p.hidden = ok; });
+  if (!ok) { dash.draw('goals-quarter'); dash.draw('goals-unplaced'); }
+}
+const goalRow = (g) => {
+  const li = make('li', 'kq-goal' + (g.done ? ' is-done' : ''));
+  const box = make('input'); box.type = 'checkbox'; box.checked = g.done; box.setAttribute('aria-label', fill(T.mark_done, {goal: g.title})); box.dataset.k = g.id + '-done';
+  box.onchange = () => save(g, {done: box.checked});
+  const name = make('span', 'kq-name', g.title); if (g.note) name.append(make('small', '', g.note));
+  const star = make('button', 'kq-star', g.starred ? '★' : '☆'); star.type = 'button'; star.setAttribute('aria-pressed', String(g.starred)); star.setAttribute('aria-label', fill(T.star, {goal: g.title})); star.dataset.k = g.id + '-star';
+  star.onclick = () => save(g, {starred: !g.starred});
+  const select = make('select', 'dash-select'); select.setAttribute('aria-label', fill(T.quarter_for, {goal: g.title})); select.dataset.k = g.id + '-quarter';
+  select.append(new Option(T.choose, '0'), ...[1, 2, 3, 4].map((k) => new Option('Q' + k, String(k)))); select.value = String(g.quarter);
+  select.onchange = () => save(g, {quarter: Number(select.value)});
+  li.append(box, name, star, select);
+  return li;
+};
+const drawGoals = (name, test, empty) => dash.draw(name, (el) => {
+  const d = dash.data('goal_list');
+  if (d.status !== 'ok') return el.replaceChildren(status(d.status));
+  const focused = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  const rows = d.data.filter(test).sort((a, b) => (b.starred - a.starred) || (a.number - b.number));
+  el.replaceChildren(...(rows.length ? rows.map(goalRow) : [make('li', 'kq-empty', empty)]));
+  if (focused) [...el.querySelectorAll('[data-k]')].find((x) => x.dataset.k === focused)?.focus();
+});
+drawGoals('goals-quarter', (g) => g.quarter === currentQuarter(), T.no_goals);
+drawGoals('goals-unplaced', (g) => !g.quarter, T.all_placed);
+
+// ---- Todoist by section ----
+dash.draw('sections', (el) => {
+  const d = dash.data(PROJECTS[0]);
+  if (d.status !== 'ok') return el.replaceChildren(status(d.status, 'p'));
+  const open = new Set([...el.querySelectorAll('details[open]')].map((x) => x.dataset.s));
+  const ids = new Set(d.data.map((t) => t.id));
+  const groups = d3.groups(d.data, (t) => t.section).sort((a, b) => a[1][0].section_order - b[1][0].section_order);
+  el.replaceChildren(...groups.map(([name, tasks]) => {
+    const fold = make('details', 'kq-fold'); fold.dataset.s = name; fold.open = open.has(name);
+    const summary = make('summary', '', (name || T.no_section) + ' '); summary.append(make('span', 'kq-muted', '(' + tasks.length + ')'));
+    const ul = make('ul');
+    for (const t of tasks.filter((x) => !x.parent || !ids.has(x.parent))) {
+      const li = make('li'), children = tasks.filter((x) => x.parent === t.id).length;
+      li.append(link(t.title, t.url)); if (children) li.append(make('span', 'kq-small kq-muted', ` ${children} ${children === 1 ? T.subtask : T.subtasks}`));
+      ul.append(li);
+    }
+    fold.append(summary, ul);
+    return fold;
+  }));
+});
+</script>

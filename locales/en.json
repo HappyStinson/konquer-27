@@ -1,0 +1,60 @@
+{
+  "locale": "en-GB",
+  "quarter_months": ["January–March", "April–June", "July–September", "October–December"],
+  "choose_quarter": "Choose a quarter",
+  "summary_and": "and",
+  "summary_goals": "of this year’s goals",
+  "events": "What’s happening",
+  "routines_hidden": "Recurring routines (more than three times a quarter) are not listed above:",
+  "quarter_goals": "Goals this quarter",
+  "starred": "starred this year, aim for 2–7",
+  "not_saved": "The change was not saved. Try again.",
+  "unplaced": "Not placed yet",
+  "tasks_heading": "{project} in Todoist",
+  "dates_before": "Dates before this quarter",
+  "open_by_section": "Open tasks by section",
+  "js": {
+    "starts_in": "starts in {n} days",
+    "ended": "has ended",
+    "day_of": "is on day {n} of {total}",
+    "loading": "Loading …",
+    "failed": "Could not be loaded.",
+    "waiting": "Waiting for access.",
+    "no_events": "Nothing planned.",
+    "none": "None.",
+    "no_routines": "none",
+    "deadline": "deadline",
+    "untitled": "(no title)",
+    "no_section": "No section",
+    "subtask": "subtask",
+    "subtasks": "subtasks",
+    "no_goals": "No goals here yet. Pick a quarter for a goal in the list below.",
+    "all_placed": "Every goal has a quarter.",
+    "choose": "Choose",
+    "mark_done": "Done: {goal}",
+    "star": "Prioritise: {goal}",
+    "quarter_for": "Quarter for {goal}",
+    "units": {
+      "events": ["calendar event", "calendar events"],
+      "tasks": ["task with a date", "tasks with a date"],
+      "goals": ["goal", "goals"]
+    }
+  },
+  "sources": {
+    "calendar": "Calendar events in {year}.",
+    "todoist": "Open tasks in the Todoist project.",
+    "choices": ["My choices per goal", "Quarter, star and done, saved on the page."],
+    "goals": "The goals, synced from Obsidian.",
+    "note": "Note"
+  },
+  "calc": {
+    "calendar_rows": ["Calendar rows this quarter", "All calendars together, limited to the chosen quarter. A routine is a recurring title with more than three occurrences in the quarter."],
+    "events": ["Events this quarter", "Calendar rows without routines."],
+    "routines": ["Routines this quarter", "Occurrences per recurring routine."],
+    "event_count": ["Number of events", "Events in the chosen quarter, without routines."],
+    "dated_tasks": ["Tasks with a date", "Open tasks in the Todoist projects with a due date or deadline. Recurring tasks are left out."],
+    "task_count": ["Number of tasks with a date", "Tasks dated in the chosen quarter."],
+    "goal_list": ["Goals with quarter", "The year’s goals joined with the choices saved on the page."],
+    "goal_count": ["Number of goals", "Goals per quarter, unplaced and starred."]
+  }
+}

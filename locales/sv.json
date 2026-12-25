@@ -1,0 +1,60 @@
+{
+  "locale": "sv-SE",
+  "quarter_months": ["januari–mars", "april–juni", "juli–september", "oktober–december"],
+  "choose_quarter": "Välj kvartal",
+  "summary_and": "och",
+  "summary_goals": "av årets mål",
+  "events": "Vad som händer",
+  "routines_hidden": "Återkommande rutiner (fler än tre gånger per kvartal) visas inte ovan:",
+  "quarter_goals": "Kvartalets mål",
+  "starred": "stjärnmärkta i år, sikta på 2–7",
+  "not_saved": "Ändringen sparades inte. Försök igen.",
+  "unplaced": "Inte placerade än",
+  "tasks_heading": "{project} i Todoist",
+  "dates_before": "Datum som infaller före kvartalet",
+  "open_by_section": "Öppna uppgifter per sektion",
+  "js": {
+    "starts_in": "börjar om {n} dagar",
+    "ended": "är avslutat",
+    "day_of": "är på dag {n} av {total}",
+    "loading": "Hämtar …",
+    "failed": "Gick inte att hämta.",
+    "waiting": "Väntar på åtkomst.",
+    "no_events": "Inget inplanerat.",
+    "none": "Inget.",
+    "no_routines": "inga",
+    "deadline": "deadline",
+    "untitled": "(utan titel)",
+    "no_section": "Utan sektion",
+    "subtask": "deluppgift",
+    "subtasks": "deluppgifter",
+    "no_goals": "Inga mål här än. Välj kvartal på ett mål i listan nedanför.",
+    "all_placed": "Alla mål har fått ett kvartal.",
+    "choose": "Välj",
+    "mark_done": "Klart: {goal}",
+    "star": "Prioritera: {goal}",
+    "quarter_for": "Kvartal för {goal}",
+    "units": {
+      "events": ["händelse i kalendern", "händelser i kalendern"],
+      "tasks": ["uppgift med datum", "uppgifter med datum"],
+      "goals": ["mål", "mål"]
+    }
+  },
+  "sources": {
+    "calendar": "Kalenderhändelser {year}.",
+    "todoist": "Öppna uppgifter i Todoist-projektet.",
+    "choices": ["Mina val per mål", "Kvartal, stjärna och klarmarkering som sparas på sidan."],
+    "goals": "Målen, synkade från Obsidian.",
+    "note": "Anteckning"
+  },
+  "calc": {
+    "calendar_rows": ["Kvartalets kalenderrader", "Alla kalendrar ihop, begränsade till valt kvartal. Rutin = återkommande titel med fler än tre tillfällen i kvartalet."],
+    "events": ["Händelser i kvartalet", "Kalenderrader utom rutiner."],
+    "routines": ["Rutiner i kvartalet", "Antal tillfällen per återkommande rutin."],
+    "event_count": ["Antal händelser", "Händelser i valt kvartal, utan rutiner."],
+    "dated_tasks": ["Uppgifter med datum", "Öppna uppgifter i Todoist-projekten med datum eller deadline. Återkommande uppgifter är inte med."],
+    "task_count": ["Antal uppgifter med datum", "Uppgifter vars datum ligger i valt kvartal."],
+    "goal_list": ["Mål med kvartal", "Årets mål ihop med de val som sparats på sidan."],
+    "goal_count": ["Antal mål", "Mål per kvartal, oplacerade och stjärnmärkta."]
+  }
+}

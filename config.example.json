@@ -1,0 +1,59 @@
+{
+  "title": "My 2027",
+  "year": 2027,
+  "language": "en",
+  "artifact": {
+    "slug": "",
+    "url": ""
+  },
+  "theme": "fire-goat",
+  "quarters": [
+    {
+      "color": "#33b679",
+      "mood": "Growth and renewal"
+    },
+    {
+      "color": "#f6bf26",
+      "mood": "Sunshine and joy"
+    },
+    {
+      "color": "#4285f4",
+      "mood": "Calm and reflection"
+    },
+    {
+      "color": "#d50000",
+      "mood": "Warmth and togetherness"
+    }
+  ],
+  "goals": {
+    "note": "example/goals.md",
+    "heading": "27 for 2027",
+    "skip": [
+      "Free space"
+    ],
+    "notes": {}
+  },
+  "calendars": [
+    {
+      "key": "cal_main",
+      "name": "Main calendar",
+      "id": null,
+      "per_quarter": true
+    },
+    {
+      "key": "cal_events",
+      "name": "Events",
+      "id": "YOUR_CALENDAR_ID@group.calendar.google.com"
+    }
+  ],
+  "strip_from_titles": [
+    "[Birthday]"
+  ],
+  "todoist": [
+    {
+      "key": "project",
+      "name": "My project",
+      "project_id": "YOUR_PROJECT_ID"
+    }
+  ]
+}

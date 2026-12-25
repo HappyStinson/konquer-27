@@ -1,0 +1,13 @@
+{
+  "name": "Plain",
+  "tagline": {},
+  "hero": {
+    "background": "#23262b",
+    "glow": "#23262b",
+    "text": "#ffffff",
+    "muted": "#c3c8d0",
+    "accent": "#ffffff"
+  },
+  "tint": "#808080",
+  "display_font": "Georgia, serif"
+}

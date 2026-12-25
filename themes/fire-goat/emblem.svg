@@ -1,0 +1,8 @@
+<svg class="kq-emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="currentColor" stroke="none" d="M100 66C80 52 90 38 100 12c3 14 20 24 17 39-1 8-8 12-17 15z"/>
+  <g><path d="M112 80c6-34 58-46 68-8 8 34-36 50-46 24-6-18 18-28 26-14"/><path d="M124 100c12-2 24 2 32 12-12 6-24 6-34-2"/></g>
+  <g transform="matrix(-1 0 0 1 200 0)"><path d="M112 80c6-34 58-46 68-8 8 34-36 50-46 24-6-18 18-28 26-14"/><path d="M124 100c12-2 24 2 32 12-12 6-24 6-34-2"/></g>
+  <path d="M88 80h24M76 98c0 24 8 40 14 52h20c6-12 14-28 14-52"/>
+  <path d="M85 112h8M107 112h8M94 138l6 5 6-5"/>
+  <path d="M90 152c0 16 4 26 10 36 6-10 10-20 10-36"/>
+</svg>
