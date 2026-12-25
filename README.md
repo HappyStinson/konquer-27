@@ -44,3 +44,7 @@ A theme is a folder in `themes/` with a `theme.json` (colours, font and a taglin
 `config.json`, `local/` and `build/` are ignored by git. No passwords or API keys are needed: Claude handles the sign-in to Google and Todoist.
 
 `local/` remembers the ids of your goals, so that your choices stay with a goal when you reword it. Keep a copy if you change computers.
+
+## License
+
+[MIT](LICENSE)
